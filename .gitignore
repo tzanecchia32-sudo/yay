@@ -1,0 +1,81 @@
+import sys
+
+def start_game():
+    """Initializes and begins the adventure game."""
+    print("Welcome to the Lost Caves Adventure!\n")
+    print("You find yourself at the entrance of a dark cave.")
+    print("A gust of wind pushes you forward.")
+    print("Do you enter the cave or turn back and flee?")
+    choice = input("Type 'enter' or 'flee': ").lower()
+
+    if choice == 'enter':
+        cave_entrance()
+    elif choice == 'flee':
+        print("You turn and run away. The thought of what lies within the cave is too much to bear.")
+        print("You lose.")
+        sys.exit()
+    else:
+        print("Invalid choice. The cave waits patiently.")
+        start_game()
+
+def cave_entrance():
+    """First scene of the game."""
+    print("\nYou enter the cave. The air is damp and a strange symbol is carved into the wall.")
+    print("Ahead, the path forks. One way goes left, and the other goes right.")
+    choice = input("Do you go 'left' or 'right'? ").lower()
+
+    if choice == 'left':
+        path_left()
+    elif choice == 'right':
+        path_right()
+    else:
+        print("Invalid choice. You stand confused for a moment.")
+        cave_entrance()
+
+def path_left():
+    """Second scene for the left path."""
+    print("\nYou follow the left path. It leads to a rickety old wooden bridge.")
+    print("You can see a faint light on the other side.")
+    print("The bridge looks unstable, but it's the only way forward.")
+    choice = input("Do you 'cross' the bridge or 'return' to the fork? ").lower()
+
+    if choice == 'cross':
+        try_crossing_bridge()
+    elif choice == 'return':
+        cave_entrance()
+    else:
+        print("Invalid choice. You must make a decision.")
+        path_left()
+
+def path_right():
+    """Second scene for the right path."""
+    print("\nYou take the right path. You soon find a small, glimmering object on the ground.")
+    print("It's a small, decorative key.")
+    print("You decide to pick it up.")
+    print("Further along, the path ends at a solid stone door with a keyhole.")
+    choice = input("Do you 'use key' or 'return' to the fork? ").lower()
+
+    if choice == 'use key':
+        unlock_door()
+    elif choice == 'return':
+        cave_entrance()
+    else:
+        print("Invalid choice. The key feels heavy in your hand.")
+        path_right()
+
+def try_crossing_bridge():
+    """Third scene, crossing the bridge, with a loss condition."""
+    print("\nAs you step onto the bridge, the wood groans and splinters.")
+    print("You make it halfway across when a plank gives way, and you plummet into the chasm below.")
+    print("You lose.")
+    sys.exit()
+
+def unlock_door():
+    """Third scene, using the key, with a win condition."""
+    print("\nThe key slides perfectly into the lock. With a click, the stone door grinds open.")
+    print("Behind the door is a chamber filled with treasure! You've found the lost treasure of the caves!")
+    print("You win!")
+    sys.exit()
+
+if __name__ == "__main__":
+    start_game()
